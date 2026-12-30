@@ -1,0 +1,100 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';connect-src https://*.supabase.co;base-uri 'none';form-action 'none'"><title>Inventario LDM · Registro central</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;font:16px/1.5 system-ui;color:#18394d}main{width:min(1040px,94%);margin:32px auto}header{padding:25px 30px;background:#13394c;color:white;border-radius:16px}header small{letter-spacing:2px;color:#99e2da}h1{margin:4px 0;font-size:28px}p{margin:7px 0 14px}section{border-radius:14px;background:white;padding:22px;margin:16px 0}label{display:block;font-weight:650;margin-bottom:8px}input,select,button{font:inherit;padding:11px;border:1px solid #aac2cd;border-radius:8px;max-width:100%}input,select{background:#f5f9fb;width:100%;margin-top:7px}button{cursor:pointer;background:#006c64;color:white;font-weight:650;margin:6px 5px 4px 0;border:0}button.alt{color:#13435a;background:#daeaf0}button:disabled{opacity:.4;cursor:default}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}output{display:block;padding:10px;background:#f1f6fa;white-space:pre-wrap}output.err{background:#fff1df;color:#963513}article{page-break-inside:avoid;break-inside:avoid;background:white;border:1px dashed #82929b;width:116mm;max-width:100%;padding:5mm;margin:10px auto;text-align:center;overflow-wrap:anywhere}article strong{display:block;font-size:20px}article svg{width:94mm;max-width:100%;display:block;margin:auto}pre{padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;background:#eff5f8;font-size:13px}summary{cursor:pointer;color:#006c64}small{font-size:13px}aside{margin:12px 0 0;font-size:14px;color:#785017}#cards{display:flex;flex-wrap:wrap;align-items:start;gap:10px}@media(max-width:680px){.grid{grid-template-columns:1fr}}@media print{header,section,details,article strong,article small{display:none}body,main{background:white;margin:0;width:100%;color:black}#cards{display:block}article svg{width:122mm}article{border:none;width:132mm;margin:0 auto 5mm;break-after:page}article:last-child{break-after:auto}}
+article{width:180mm;text-align:left;padding:6mm;border:1.5px solid #163949;color:#162e3d;font-family:Arial,sans-serif}
+.top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top{font-size:18pt;font-weight:700;padding-bottom:3mm;border-bottom:2px solid #006c64;line-height:1.15}
+.top span{color:#006c64;font-size:16pt}
+.content{display:grid;grid-template-columns:1fr 44%;align-items:center;gap:4mm;margin:3mm 0}
+.item{display:grid;grid-template-columns:38% 1fr;gap:2mm;padding:1.3mm 0;border-bottom:1px solid #d8e2e5;font-size:11pt;line-height:1.25}
+.item span{color:#456171;font-size:10pt}
+.item b{font-weight:600}.item:last-child{border:none}
+.bottom{font-size:9pt;font-weight:600;padding-top:2mm;border-top:1px solid #6b858c}
+.note{font-size:9pt;color:#785017;margin-top:1mm}
+article svg{width:100%;height:auto}
+article details{margin-top:3mm}
+@media screen and (max-width:660px){.content{display:block}.top,.top span{font-size:15px}.item,.item span{font-size:13px}article{padding:12px}article svg{width:230px}}
+@page{size:letter;margin:12mm}
+@media print{article{margin:0 auto 4mm;break-after:auto;page-break-after:auto}article.big{break-after:page}article.big .content{grid-template-columns:1fr 55%}article.big .item{grid-template-columns:1fr;gap:0}article.big:last-child{break-after:auto}}
+</style><style>
+h2{font-size:19px;margin:0 0 14px}input,select{min-width:0}input[type=checkbox]{width:18px;height:18px;accent-color:#006c64;cursor:pointer}
+.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.line label{flex:1;min-width:160px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #dfebf1}th{color:#385467;background:#ecf3f7}td input{padding:7px;margin:0;font-size:14px}td input[type=text]{min-width:130px}td input[type=number]{min-width:84px;width:96px}
+td small{display:block;color:#915825}td:first-child{font-weight:bold;white-space:nowrap}td:nth-child(2){min-width:155px}details pre{max-height:300px;overflow:auto}#status{margin:10px 0}#cards{display:block}article{background:white}#what{color:#385467}#selectors label{font-size:14px}
+[hidden]{display:none!important}@media print{article{border:1.5px solid black;margin:0 auto 5mm;break-inside:avoid}#cards:empty:after{content:"Genera la vista previa antes de imprimir."}} 
+</style></head><body><main>
+<header><small>PRODUCCIÓN LDM  /  INVENTARIO EN PISO</small><h1>Control y verificación de PCB</h1>Registro compartido de inventarios y auditoría en piso.</header><style>
+#nav{margin:12px 0}#nav button[aria-pressed=false]{background:white;color:#245164}
+#review input{font-size:17px}#review label{margin-top:8px}
+#answer{font-size:20px;font-weight:700;overflow-wrap:anywhere}
+#answer.good{color:#075345;background:#e1f5ee}#answer.bad{color:#932519;background:#ffe4db}
+#answer.warn{color:#774800;background:#fff1ce}
+#review pre{max-height:260px;overflow:auto}
+#review summary{padding:9px 0;font-weight:bold}
+#stats,#matchinfo{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0}
+#matchinfo{font-weight:600;border-left:4px solid teal;padding:10px;background:#edf5f6}
+#review .scan{font-family:monospace;border:2px solid #087569}
+@media print{#nav,#review,.tryIt{display:none!important}}
+</style>
+<style>#gate{max-width:450px;margin:6vh auto}#gate button{width:100%}#err{color:#982232}#gate p{color:#496476}#lotrows td{font:14px monospace;white-space:nowrap}#lotrows td:first-child{font:15px system-ui}#matchinfo{line-height:1.65}#portal[hidden],#gate[hidden]{display:none!important}@media(max-width:650px){.grid,.line{display:block}section{padding:13px}h1{font-size:23px}header{padding:18px}}</style>
+<section id="gate"><h2>Acceso a planta</h2><p>Entra con tu cuenta para consultar la ficha o registrar material.</p><form id="login"><label>Correo<input id="email" type="email" required autocomplete="username"></label><label>Contraseña<input id="pw" type="password" required autocomplete="current-password"></label><button id="enter">Entrar</button><output id="err" role="alert"></output></form></section>
+<div id="portal" hidden><section class="gestion"><button id="logout" class="alt" style="float:right">Salir</button><strong id="persona">Conectando…</strong><p id="sync">Sin lecturas pendientes de envío.</p>
+<details id="adminPanel" hidden><summary>Consultar historial de planta</summary>
+<h3>Actividad central</h3><button id="loadHist">Actualizar historial</button><p>Últimas 500 entradas de cada tipo. Al retirar un inventario se conserva su historial.</p><pre id="events" style="max-height:300px;overflow:auto;white-space:pre-wrap"></pre></details></section>
+<style>@media print{.gestion,#library{display:none!important}}summary{cursor:pointer}#users button{padding:5px 10px;font-size:14px}#sync{font-size:14px}</style>
+<section id="library"><h2>Inventarios de planta</h2><output id="counts">Conectando al registro…</output>
+<p>Al elegir un Excel en Etiquetar se guarda el archivo completo para las laptops autorizadas. Cada QR de control identifica una versión y sus columnas. Requiere conexión a internet. El archivo completo queda disponible para los miembros autorizados.</p>
+<details><summary>Ver inventarios registrados</summary><button class="alt" id="reload">Actualizar</button><input id="filterFiles" placeholder="Buscar por archivo, versión o responsable">
+<div id="adminTools" hidden><button class="alt" id="mark">Marcar archivos permitidos</button><button class="alt" id="unmark">Desmarcar</button>
+<button id="erase" style="background:#912d1d">Retirar seleccionados</button>
+<p>Cada líder puede retirar sus propios archivos. El administrador puede retirar cualquiera. Los QR de las versiones retiradas dejarán de funcionar para todos. El original de tu computadora se conserva.</p></div>
+<output id="feedback" hidden></output><div id="inventory"></div></details></section>
+<style>
+#library summary{margin:8px 0;font-weight:650}#network,#counts{color:#155856;font-weight:650}
+#inventory{overflow:auto;max-height:260px}#inventory label{font-weight:400;margin:0;overflow-wrap:anywhere}#inventory .line{border-top:1px solid #ddd}#inventory button{font-size:13px;padding:6px}
+#notice{overflow-wrap:anywhere}#library input[hidden]{display:none!important}
+</style>
+<nav id="nav"><button id="make" aria-pressed="true">1 · Etiquetar</button><button id="verify" aria-pressed="false">2 · Verificar en piso</button></nav>
+<div id="review" hidden>
+<section><h2>Verificación en piso</h2>
+<output id="indexmsg">Consultando el registro…</output>
+<div class="grid"><label>Auditor<input id="auditor" placeholder="Tu nombre" maxlength="70"></label><label>Alcance<select id="scope"><option>Muestreo</option><option>Revisión completa de registros</option></select></label></div>
+<label>1 · QR de control de la unidad<input id="tag" class="scan" autocomplete="off" placeholder="Escanea el QR y pulsa Enter si hace falta"></label>
+<button id="lookup">Consultar ficha</button><button class="alt" id="next">Siguiente unidad</button>
+<div id="matchinfo">Escanea un QR de Control de unidad. Si la pistola no envía Enter, pulsa Consultar ficha.</div>
+<div id="active" hidden>
+<label>2 · Código físico del PCB<input id="pcb" class="scan" autocomplete="off" placeholder="Escanea un Main o Sub y pulsa Enter"></label>
+<button id="compare">Comparar PCB</button>
+<output id="answer" role="status"></output><div id="stats"></div>
+<h3>Lotes de la unidad</h3><div class="scroll"><table><thead><tr><th>Modelo</th><th>Main Lot</th><th>Sub Lot</th></tr></thead><tbody id="lotrows"></tbody></table></div>
+<details><summary>Registros pendientes de comprobar</summary><pre id="pending"></pre></details>
+<details><summary>Incidencias del Excel</summary><pre id="issues"></pre></details>
+</div></section>
+<section><h2>Bitácora de la sesión</h2><p>El servidor recibe las lecturas. Esta vista y la descarga corresponden a tu sesión. Descarga el reporte antes de salir. En Excel importa el CSV desde Datos y elige Texto para Código PCB, así conservarás los ceros iniciales.</p>
+<button id="export" disabled>Descargar reporte CSV</button><pre id="history">Sin lecturas físicas.</pre>
+<aside>Una coincidencia confirma que el código figura en la unidad seleccionada. El muestreo no certifica toda la unidad. Los registros pendientes no equivalen a faltantes físicos.</aside></section></div>
+<div id="generator">
+
+<section><h2>1. Carga el inventario</h2>
+<div class="grid"><label>Excel compartido (máx. 8 MiB)<input type="file" id="file" accept=".xlsx,.xlsm"></label><label>Hoja<select id="tab" disabled></select></label></div>
+<div id="what" role="status">Coloca el material arriba de cada columna y los escaneos debajo. Se omiten las columnas vacías.</div></section>
+<section id="setup" hidden><h2>2. Completa los datos de la ficha</h2>
+<div class="line"><label>Área<input id="area" maxlength="48" placeholder="ICT, Router…" list="areas"></label><datalist id="areas"><option>ICT</option><option>Router</option><option>WIP</option><option>Coating</option><option>EOL</option></datalist>
+<label>Fecha del inventario<input id="date" type="date"></label>
+<label>Nombre del responsable<input id="owner" maxlength="65" placeholder="Nombre del líder"></label></div>
+<div class="grid"><label>¿Cómo se distribuye el material?<select id="group"><option value="each">Una ficha por columna</option><option value="one">Una unidad con las columnas marcadas</option></select></label>
+<label>Contenido del QR<select id="mode"><option value="control" selected>Control de unidad · verificar contra el Excel</option></select></label></div>
+<div class="line"><label id="ulabel"><span id="utext">Unidad o tipo de unidad</span><input id="unit" maxlength="55" placeholder="Ej. Magazine" list="units"></label><datalist id="units"><option>Magazine</option><option>Trolley</option><option>Tarima</option><option>Charola</option><option>Torre</option></datalist>
+<label id="startbox">Número inicial<input id="start" type="number" min="1" max="999999" value="1"></label><button id="number" class="alt">Numerar unidades marcadas</button>
+<label id="physbox" hidden>PCB físicos (opcional)<input id="phys" type="number" min="0" step="1" placeholder="Sin confirmar"></label></div>
+<p id="tip">Revisa los nombres de unidad antes de imprimir. Puedes editarlos por fila.</p></section>
+<section id="pick" hidden><h2>3. Revisa y selecciona las columnas</h2>
+<div class="line"><button id="all" class="alt">Marcar todas</button><button id="none" class="alt">Desmarcar todas</button><b id="total"></b></div>
+<div class="scroll"><table><thead><tr><th>Col.</th><th>Material de Excel</th><th>Main</th><th>Sub</th><th>Lecturas</th><th class="each">Unidad</th><th class="each">PCB físicos</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>El conteo físico es opcional. Si lo dejas vacío, la ficha indica “Sin confirmar”. Los Main y Sub se cuentan por separado, incluidas las repeticiones.</p>
+<details id="checks"><summary>Revisar incidencias</summary><pre id="log"></pre></details>
+<button id="go">Generar fichas QR</button><button id="print" disabled>Imprimir / Guardar PDF</button>
+<output id="status" role="status"></output>
+<aside>Para consultar desde otra laptop selecciona Control de unidad. Si cambian los lotes genera una nueva etiqueta. Los QR anteriores siguen vinculados a su versión original.</aside></section>
+<div id="cards"></div></div></div></main>
+<script src="./config.js"></script><script src="./app.js"></script></body></html>
