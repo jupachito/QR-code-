@@ -1,3 +1,3 @@
-// Only the Supabase public project URL and sb_publishable_ key belong here.
-const PROJECT = "";
-const PUBLISHABLE = "";
+// Public browser configuration. Never use a secret or service_role key.
+const PROJECT = "https://gtgmtwalliayctjxxyfk.supabase.co";
+const PUBLISHABLE = "sb_publishable_6DlAeBD13TpQrCf6avK-Bw_tBeQoR3i";
