@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+*.xlsx
+*.xlsm
+*.csv
+*.sqlite*
+*.pem
+*.log
+*.zip
+supabase/.temp/
